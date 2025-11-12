@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>KZN Story — Loja</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">KZN Story</div>
+  <div class="actions">
+    <a href="/admin.html" class="btn">Painel</a>
+    <button id="cartBtn" class="btn">Carrinho (<span id="cartCount">0</span>)</button>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <h1>Bem-vindo ao KZN Story</h1>
+    <p>Produtos físicos e digitais — pague com Pix ou cartão.</p>
+  </section>
+
+  <section>
+    <h2>Produtos</h2>
+    <div id="products" class="grid"></div>
+  </section>
+
+  <section id="checkoutSection" style="display:none">
+    <h2>Carrinho</h2>
+    <div id="cartItems"></div>
+    <div style="margin-top:12px">
+      <button id="checkoutBtn" class="btn primary">Finalizar compra</button>
+    </div>
+  </section>
+</main>
+
+<!-- Mercado Pago SDK (will be used after backend preference creation) -->
+<script src="https://sdk.mercadopago.com/js/v2"></script>
+<script src="app.js"></script>
+</body>
+</html>

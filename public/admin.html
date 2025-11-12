@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Painel KZN Story</title>
+<link rel="stylesheet" href="styles.css"></head>
+<body>
+<header class="topbar"><div class="brand">Painel KZN Story</div></header>
+<main class="container">
+  <h2>Gerenciar Produtos</h2>
+  <div>
+    <button id="refresh" class="btn">Carregar produtos</button>
+    <button id="new" class="btn">Novo produto</button>
+  </div>
+  <div id="list" style="margin-top:12px"></div>
+</main>
+<script>
+async function load(){
+  const res = await fetch('/products.json');
+  const products = await res.json();
+  const list = document.getElementById('list');
+  list.innerHTML = '';
+  products.forEach(p=>{
+    const div = document.createElement('div');
+    div.style.border='1px solid #eef';div.style.padding='8px';div.style.marginBottom='8px';
+    div.innerHTML = `
+      <strong>${p.title}</strong> — R$ ${p.price.toFixed(2)} <br/>
+      <em>${p.description}</em><br/>
+      <button class="btn" onclick='edit("${p.id}")'>Editar</button>
+      <button class="btn" onclick='remove("${p.id}")'>Remover</button>
+    `;
+    list.appendChild(div);
+  });
+}
+
+function edit(id){
+  const title = prompt('Novo título');
+  if(!title) return;
+  const price = prompt('Novo preço (ex: 49.9)');
+  const desc = prompt('Nova descrição');
+  fetch('/admin_update', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({op:'edit',id,title,price,description:desc})}).then(()=>load());
+}
+
+function remove(id){
+  if(!confirm('Remover produto?')) return;
+  fetch('/admin_update', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({op:'remove',id})}).then(()=>load());
+}
+
+document.getElementById('refresh').addEventListener('click', load);
+document.getElementById('new').addEventListener('click', ()=>{
+  const id = 'p'+Date.now();
+  const title = prompt('Título do produto');
+  const price = prompt('Preço (ex: 19.9)');
+  const desc = prompt('Descrição');
+  const image = prompt('URL da imagem (ou deixe em branco)') || 'https://via.placeholder.com/400x300.png?text=Imagem';
+  fetch('/admin_update', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({op:'add',product:{id,title,price:parseFloat(price),description:desc,image}})}).then(()=>load());
+});
+
+load();
+</script>
+</body>
+</html>

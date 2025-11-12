@@ -1,0 +1,24 @@
+
+[
+  {
+    "id":"p1",
+    "title":"Camiseta KZN",
+    "description":"Camiseta 100% algodão, estampa oficial KZN Story.",
+    "price":79.9,
+    "image":"https://via.placeholder.com/400x300.png?text=Camiseta+KZN"
+  },
+  {
+    "id":"p2",
+    "title":"E-book: Marketing Prático",
+    "description":"Guia de estratégias digitais para pequenas lojas.",
+    "price":29.9,
+    "image":"https://via.placeholder.com/400x300.png?text=E-book"
+  },
+  {
+    "id":"p3",
+    "title":"Mini-curso Fotografia",
+    "description":"Aulas vídeo - fotografia de produto com celular.",
+    "price":149.0,
+    "image":"https://via.placeholder.com/400x300.png?text=Curso"
+  }
+]
